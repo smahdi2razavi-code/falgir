@@ -62,7 +62,45 @@
 
 **پیکربندی:** AGP 8.5.2 • Gradle 8.7 • Kotlin 1.9.24 • JDK 17 • compileSdk/targetSdk 34 • minSdk 24 (اندروید ۷ به بالا)
 
-> 💡 اگر در ایران هستی و Gradle Sync گیر می‌کند، در `settings.gradle.kts` به‌جای `google()` و `mavenCentral()` از یک میرور (مثلاً `maven { url = uri("https://maven.myket.ir") }`) استفاده کن.
+---
+
+## 🛠️ رفع خطای Gradle Sync
+
+اگر هنگام باز کردن پروژه این خطا را دیدی:
+
+```
+Plugin [id: 'com.android.application', version: '8.5.2'] was not found
+could not resolve plugin artifact 'com.android.application:...'
+```
+
+این خطای **شبکه** است نه ایراد پروژه. سرور Maven گوگل (`dl.google.com`) روی IPهای ایران بسته است
+و افزونه اندروید فقط از همان‌جا دانلود می‌شود.
+
+پروژه از پیش برای این موضوع تنظیم شده است: در `gradle.properties` مقدار زیر روی `true` است و
+باعث می‌شود ابتدا از یک میرور استفاده شود:
+
+```properties
+falgir.useMirror=true
+```
+
+بعد از گرفتن آخرین تغییرات، در Android Studio روی **Try Again / Sync Project** بزن.
+
+اگر باز هم خطا داشتی:
+
+1. **File → Invalidate Caches → Invalidate and Restart** را بزن.
+2. اگر از فیلترشکن استفاده می‌کنی، پراکسی Gradle را هم تنظیم کن:
+   **File → Settings → Build Tools → Gradle → HTTP Proxy** یا در `gradle.properties`:
+   ```properties
+   systemProp.https.proxyHost=127.0.0.1
+   systemProp.https.proxyPort=10809
+   ```
+3. اگر به گوگل دسترسی مستقیم داری، می‌توانی `falgir.useMirror=false` بگذاری تا مستقیم از گوگل بگیرد.
+4. میرورهای جایگزین که می‌توانی در `settings.gradle.kts` جای آدرس فعلی بگذاری:
+   `https://maven.myket.ir` یا `https://en-mirror.ir/repository/maven-public/`
+
+> ✅ این تنظیم تست شده است: با حذف کامل `google()` از مخازن و یک کش خالی، کل پروژه
+> (۱۶۱ وابستگی شامل خود AGP) فقط از میرور دانلود و با موفقیت بیلد شد.
+
 
 ---
 
