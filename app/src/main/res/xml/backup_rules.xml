@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- فقط تنظیمات و اطلاعات کاربر پشتیبان‌گیری می‌شود -->
+<full-backup-content>
+    <include
+        domain="sharedpref"
+        path="falgir_store.xml" />
+</full-backup-content>

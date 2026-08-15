@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">فالگیر</string>
+    <string name="exit_hint">برای خروج دوباره بازگشت را بزنید</string>
+    <string name="pick_image">انتخاب تصویر</string>
+    <string name="no_image_app">برنامه‌ای برای انتخاب تصویر پیدا نشد</string>
+    <string name="share_with">اشتراک‌گذاری با</string>
+    <string name="share_failed">اشتراک‌گذاری انجام نشد</string>
+    <string name="saved_to_gallery">تصویر در گالری ذخیره شد</string>
+    <string name="notif_denied">اجازه اعلان داده نشد؛ می‌توانید از تنظیمات گوشی آن را فعال کنید</string>
+    <string name="channel_name">یادآور فالگیر</string>
+    <string name="channel_desc">یادآوری فال روزانه و جایزه ورود</string>
+
+    <string-array name="reminder_messages">
+        <item>فال روزانه‌ات آماده است ✨ ببین امروز ستاره‌ها چه می‌گویند</item>
+        <item>جایزه ورود روزانه‌ات منتظر توست 🎁</item>
+        <item>یک فنجان قهوه و یک فال تازه ☕ منتظرت است</item>
+        <item>کارت تاروت امروزت را باز کن 🃏</item>
+        <item>نیت کن و فال حافظ بگیر 📖</item>
+        <item>مأموریت‌های جدید امروز آماده شد 🏆</item>
+        <item>طالع امروزت به‌روزرسانی شد 🌙</item>
+    </string-array>
+</resources>

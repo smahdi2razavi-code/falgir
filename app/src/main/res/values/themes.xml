@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.Falgir" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/falgir_bg</item>
+        <item name="android:colorBackground">@color/falgir_bg</item>
+        <item name="android:statusBarColor">@color/falgir_bg</item>
+        <item name="android:navigationBarColor">@color/falgir_bg</item>
+        <item name="colorPrimary">@color/falgir_purple</item>
+        <item name="colorAccent">@color/falgir_gold</item>
+        <item name="android:windowDisablePreview">false</item>
+    </style>
+
+</resources>

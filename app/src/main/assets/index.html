@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0B0616">
+<title>فالگیر</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<!-- لایه افکت ستاره و ذرات نور -->
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="nebula" aria-hidden="true"></div>
+
+<!-- صفحه شروع -->
+<div id="splash">
+  <div class="splash-orb">
+    <div class="orb-ring"></div>
+    <div class="orb-core">🔮</div>
+  </div>
+  <div class="splash-title">فالگیر</div>
+  <div class="splash-sub">دنیای اسرارآمیز فال و طالع‌بینی</div>
+  <div class="splash-bar"><span></span></div>
+  <div class="splash-team">SMRx</div>
+</div>
+
+<!-- بدنه برنامه -->
+<div id="app" hidden>
+  <header id="topbar">
+    <button id="backBtn" class="icon-btn" type="button" aria-label="بازگشت">
+      <span class="chev">›</span>
+    </button>
+    <div id="topTitle">
+      <span class="brand-mark">🔮</span>
+      <span class="brand-name">فالگیر</span>
+    </div>
+    <button id="coinPill" class="coin-pill" type="button" aria-label="سکه‌ها">
+      <span class="coin-ico">🪙</span>
+      <span id="coinCount">۰</span>
+    </button>
+  </header>
+
+  <main id="view" role="main"></main>
+
+  <nav id="tabbar" role="navigation">
+    <button class="tab" data-route="home" type="button"><i>🏠</i><b>خانه</b></button>
+    <button class="tab" data-route="all" type="button"><i>🔮</i><b>فال‌ها</b></button>
+    <button class="tab" data-route="history" type="button"><i>📜</i><b>تاریخچه</b></button>
+    <button class="tab" data-route="coins" type="button"><i>🪙</i><b>سکه‌ها</b></button>
+    <button class="tab" data-route="profile" type="button"><i>👤</i><b>پروفایل</b></button>
+  </nav>
+</div>
+
+<!-- اعلان کوتاه -->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- پنجره کشویی -->
+<div id="sheetWrap" hidden>
+  <div id="sheetBackdrop"></div>
+  <div id="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-grip"></div>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<!-- بوم ساخت تصویر اشتراک‌گذاری -->
+<canvas id="shareCanvas" width="900" height="1600" hidden></canvas>
+
+<script src="js/core.js"></script>
+<script src="js/data/tarot.js"></script>
+<script src="js/data/hafez.js"></script>
+<script src="js/data/zodiac.js"></script>
+<script src="js/data/dream.js"></script>
+<script src="js/data/coffee.js"></script>
+<script src="js/data/misc.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/screens-home.js"></script>
+<script src="js/screens-cards.js"></script>
+<script src="js/screens-astro.js"></script>
+<script src="js/screens-more.js"></script>
+<script src="js/screens-user.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
