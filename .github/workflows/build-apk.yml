@@ -1,0 +1,76 @@
+name: ساخت APK فالگیر
+
+# با هر تغییر در کد، گیت‌هاب خودش APK را می‌سازد
+# خروجی از تب Actions ← آخرین اجرا ← بخش Artifacts قابل دانلود است
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: بیلد و بررسی
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: دریافت کد
+        uses: actions/checkout@v4
+
+      - name: نصب جاوا ۱۷
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: آماده‌سازی Gradle
+        run: chmod +x ./gradlew
+
+      - name: نصب بسته‌های SDK مورد نیاز
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "platforms;android-34" "build-tools;34.0.0" > /dev/null
+
+      # روی سرورهای گیت‌هاب دسترسی به سرور گوگل باز است، پس میرور لازم نیست
+      - name: بیلد نسخه دیباگ
+        run: ./gradlew assembleDebug -Pfalgir.useMirror=false --no-daemon
+
+      - name: بیلد نسخه انتشار
+        run: ./gradlew assembleRelease -Pfalgir.useMirror=false --no-daemon
+
+      - name: امضای نسخه انتشار با کلید آزمایشی
+        run: |
+          BT="$ANDROID_HOME/build-tools/34.0.0"
+          mkdir -p ~/.android out
+          if [ ! -f ~/.android/debug.keystore ]; then
+            keytool -genkeypair -v -keystore ~/.android/debug.keystore \
+              -storepass android -keypass android -alias androiddebugkey \
+              -keyalg RSA -keysize 2048 -validity 10950 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+          "$BT/zipalign" -f -p 4 \
+            app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
+          "$BT/apksigner" sign --ks ~/.android/debug.keystore \
+            --ks-pass pass:android --key-pass pass:android \
+            --ks-key-alias androiddebugkey \
+            --out out/falgir-v1.0.0.apk aligned.apk
+          "$BT/apksigner" verify --verbose out/falgir-v1.0.0.apk
+
+      - name: بررسی Lint
+        run: ./gradlew lintDebug -Pfalgir.useMirror=false --no-daemon
+
+      - name: بارگذاری APK آماده نصب
+        uses: actions/upload-artifact@v4
+        with:
+          name: falgir-apk
+          path: out/falgir-v1.0.0.apk
+          if-no-files-found: error
+
+      - name: بارگذاری گزارش Lint
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lint-report
+          path: app/build/reports/lint-results-debug.html
+          if-no-files-found: ignore

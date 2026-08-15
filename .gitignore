@@ -14,6 +14,8 @@ local.properties
 # Build outputs
 *.apk
 *.aab
+# APK آماده دانلود از این قاعده مستثناست
+!apk/*.apk
 *.ap_
 *.dex
 *.class
