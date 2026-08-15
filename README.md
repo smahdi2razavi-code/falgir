@@ -101,6 +101,69 @@ falgir.useMirror=true
 > ✅ این تنظیم تست شده است: با حذف کامل `google()` از مخازن و یک کش خالی، کل پروژه
 > (۱۶۱ وابستگی شامل خود AGP) فقط از میرور دانلود و با موفقیت بیلد شد.
 
+---
+
+## 📦 رفع خطای «Could not find compile target android-34»
+
+اگر بعد از موفق شدن Gradle Sync این خطا را دیدی:
+
+```
+Could not find compile target android-34 for modules :app
+Still waiting for package manifests to be fetched remotely
+```
+
+یعنی **SDK Platform 34 روی سیستمت نصب نیست** و Android Studio می‌خواهد آن را از
+`dl.google.com/android/repository` دانلود کند که آن هم برای ایران بسته است.
+(این با مشکل Gradle فرق دارد؛ فایل‌های SDK از سرور دیگری می‌آیند.)
+
+### راه اول: نصب دستی از میرور (بدون نیاز به فیلترشکن)
+
+۱. این دو فایل را دانلود کن:
+
+| بسته | آدرس |
+|---|---|
+| SDK Platform 34 (۶۱MB) | `https://mirrors.cloud.tencent.com/AndroidSDK/platform-34-ext7_r03.zip` |
+| Build-Tools 34 (۵۶MB) | `https://mirrors.cloud.tencent.com/AndroidSDK/build-tools_r34-windows.zip` |
+| Platform-Tools / adb | `https://mirrors.cloud.tencent.com/AndroidSDK/platform-tools-latest-windows.zip` |
+
+۲. مسیر SDK خود را پیدا کن:
+   **File → Settings → Languages & Frameworks → Android SDK** (معمولاً
+   `C:\Users\<نام کاربری>\AppData\Local\Android\Sdk`)
+
+۳. فایل‌ها را از حالت فشرده خارج کن و دقیقاً این‌طور بگذار:
+
+```
+Sdk\platforms\android-34\        ← پوشه android-34 داخل زیپ اول
+Sdk\build-tools\34.0.0\          ← پوشه داخل زیپ دوم نامش android-14 است، آن را به 34.0.0 تغییر بده ⚠️
+Sdk\platform-tools\              ← پوشه platform-tools از زیپ سوم (برای adb و اجرا روی گوشی)
+```
+
+> ⚠️ نکته مهم: پوشه داخل زیپ Build-Tools به اشتباه `android-14` نام دارد
+> (چون اندروید ۱۴ همان API 34 است). حتماً به `34.0.0` تغییر نامش بده وگرنه شناسایی نمی‌شود.
+
+۴. Android Studio را ببند و باز کن، سپس **Sync Project** بزن.
+
+> ✅ تست شده: یک SDK خالی فقط با همین فایل‌های میرور ساخته شد و پروژه با موفقیت
+> به APK تبدیل شد.
+
+### راه دوم: تنظیم پراکسی
+
+اگر فیلترشکن داری: **File → Settings → Appearance & Behavior → System Settings → HTTP Proxy**
+را روی پراکسی خودت تنظیم کن، بعد از **SDK Manager** بسته‌های
+`Android 14 (API 34)` و `Android SDK Build-Tools 34` را نصب کن.
+
+### راه سوم: استفاده از SDK که همین حالا داری
+
+اگر در SDK Manager نسخه دیگری (مثلاً API 35 یا 36) نصب داری، فقط دو خط در
+`app/build.gradle.kts` را عوض کن:
+
+```kotlin
+compileSdk = 35   // نسخه‌ای که نصب داری
+targetSdk  = 35
+```
+
+پروژه به قابلیت خاصی از API 34 وابسته نیست و با نسخه‌های بالاتر هم بیلد می‌شود.
+
 
 ---
 
