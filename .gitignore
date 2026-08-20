@@ -32,3 +32,6 @@ release/
 .DS_Store
 Thumbs.db
 *.log
+
+# سیم‌لینک‌های اسکیل (با npx skills add دوباره ساخته می‌شوند؛ روی ویندوز مشکل‌سازند)
+.claude/skills/

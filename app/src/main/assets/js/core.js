@@ -43,6 +43,7 @@
       favorites: [],
       missions: { dayKey: '', daily: {}, weekKey: '', weekly: {}, claimed: {} },
       cache: {},
+      unlocked: {},
       settings: {
         theme: 'dark', sound: true, music: false, notif: false,
         anim: true, notifHour: 10, notifMin: 0
@@ -64,6 +65,13 @@
           if (typeof st[k] === 'object' && !Array.isArray(st[k])) {
             for (var j in st[k]) {
               if (p[k][j] !== undefined && p[k][j] !== null) st[k][j] = p[k][j];
+            }
+            // کلیدهایی که در ساختار پیش‌فرض نیستند هم باید حفظ شوند
+            // (مثل cache.freeCoin و unlocked.*) وگرنه با هر اجرا پاک می‌شدند
+            for (var j2 in p[k]) {
+              if (!(j2 in st[k]) && p[k][j2] !== undefined && p[k][j2] !== null) {
+                st[k][j2] = p[k][j2];
+              }
             }
           } else {
             st[k] = p[k];
@@ -386,6 +394,22 @@
   F.paintCoins = function () {
     var e = document.getElementById('coinCount');
     if (e) e.textContent = F.faNum(S.coins || 0);
+  };
+
+  /**
+   * فال ویژه را با پرداخت سکه باز می‌کند.
+   * اگر قبلاً باز شده یا کاربر ویژه است، دوباره سکه کم نمی‌شود.
+   */
+  F.unlock = function (key, cost) {
+    if (!cost || S.premium || S.unlocked[key]) return true;
+    if (!F.spendCoins(cost)) return false;
+    S.unlocked[key] = true;
+    F.save();
+    F.toast('فال ویژه باز شد ✨');
+    return true;
+  };
+  F.isUnlocked = function (key, cost) {
+    return !cost || S.premium || !!S.unlocked[key];
   };
 
   /* ------------------------------------------------ نتیجه فال */

@@ -1,0 +1,155 @@
+[
+  {
+    "name": "day_1_retention",
+    "owner": "SMRx",
+    "purpose": "نسبت کاربرانی که فردای نصب دوباره برنامه را باز می‌کنند",
+    "formula": "RATIO(COUNT(DISTINCT users WHERE stats.days >= 2), COUNT(DISTINCT users))",
+    "data_source": "falgir_store.stats.days",
+    "granularity": "daily",
+    "unit": "percent",
+    "target": 40,
+    "warning_threshold": 32,
+    "critical_threshold": 25,
+    "dimensions": [
+      "install_source",
+      "first_fortune_type"
+    ],
+    "caveats": [
+      "نیاز به سرویس تحلیل دارد؛ نسخه فعلی آفلاین است"
+    ],
+    "aggregation": "ratio"
+  },
+  {
+    "name": "day_7_retention",
+    "owner": "SMRx",
+    "purpose": "نسبت کاربرانی که تا روز هفتم فعال می‌مانند (شاخص اصلی سلامت)",
+    "formula": "RATIO(COUNT(DISTINCT users WHERE streak.day >= 7), COUNT(DISTINCT users))",
+    "data_source": "falgir_store.streak.day",
+    "granularity": "weekly",
+    "unit": "percent",
+    "target": 18,
+    "warning_threshold": 14,
+    "critical_threshold": 10,
+    "dimensions": [
+      "install_source"
+    ],
+    "caveats": [
+      "زنجیره ورود با یک روز غیبت صفر می‌شود"
+    ],
+    "aggregation": "ratio"
+  },
+  {
+    "name": "fortunes_per_active_user",
+    "owner": "SMRx",
+    "purpose": "میانگین تعداد فال گرفته‌شده به ازای هر کاربر فعال روزانه",
+    "formula": "AVERAGE(stats.total) OVER active_users",
+    "data_source": "falgir_store.stats.total",
+    "granularity": "daily",
+    "unit": "count",
+    "target": 3.5,
+    "warning_threshold": 2.5,
+    "critical_threshold": 1.5,
+    "dimensions": [
+      "fortune_type"
+    ],
+    "caveats": [
+      "فال روزانه در طول یک روز نتیجه ثابت دارد"
+    ],
+    "aggregation": "mean"
+  },
+  {
+    "name": "daily_reward_claim_rate",
+    "owner": "SMRx",
+    "purpose": "نسبت کاربران فعالی که جایزه ورود روزانه را دریافت می‌کنند",
+    "formula": "RATIO(COUNT(users WHERE streak.claimed = today), COUNT(active_users))",
+    "data_source": "falgir_store.streak.claimed",
+    "granularity": "daily",
+    "unit": "percent",
+    "target": 70,
+    "warning_threshold": 55,
+    "critical_threshold": 40,
+    "dimensions": [
+      "streak_day"
+    ],
+    "caveats": [
+      "کاربر باید صفحه جایزه را باز کند؛ دریافت خودکار نیست"
+    ],
+    "aggregation": "ratio"
+  },
+  {
+    "name": "mission_completion_rate",
+    "owner": "SMRx",
+    "purpose": "نسبت مأموریت‌های روزانه تکمیل‌شده به کل مأموریت‌های ارائه‌شده",
+    "formula": "RATIO(COUNT(missions WHERE progress >= goal), COUNT(missions_offered))",
+    "data_source": "falgir_store.missions.daily",
+    "granularity": "daily",
+    "unit": "percent",
+    "target": 45,
+    "warning_threshold": 35,
+    "critical_threshold": 20,
+    "dimensions": [
+      "mission_id"
+    ],
+    "caveats": [
+      "پنج مأموریت روزانه ثابت است و چرخشی نیست"
+    ],
+    "aggregation": "ratio"
+  },
+  {
+    "name": "coin_sink_ratio",
+    "owner": "SMRx",
+    "purpose": "نسبت سکه خرج‌شده به سکه دریافتی؛ سلامت اقتصاد درون‌برنامه",
+    "formula": "RATIO(SUM(coins_spent), SUM(coins_earned))",
+    "data_source": "falgir_store.coins",
+    "granularity": "weekly",
+    "unit": "ratio",
+    "target": 0.6,
+    "warning_threshold": 0.3,
+    "critical_threshold": 0.1,
+    "dimensions": [
+      "sink_type"
+    ],
+    "caveats": [
+      "مقدار فعلی حدود ۰٫۰۴ است؛ تورم شدید سکه"
+    ],
+    "aggregation": "ratio"
+  },
+  {
+    "name": "share_rate",
+    "owner": "SMRx",
+    "purpose": "نسبت فال‌هایی که کاربر تصویرشان را به اشتراک می‌گذارد (کانال رشد ارگانیک)",
+    "formula": "RATIO(COUNT(share_events), COUNT(fortunes_generated))",
+    "data_source": "F.shareResult",
+    "granularity": "weekly",
+    "unit": "percent",
+    "target": 8,
+    "warning_threshold": 5,
+    "critical_threshold": 2,
+    "dimensions": [
+      "fortune_type"
+    ],
+    "caveats": [
+      "هر نتیجه فال دکمه اشتراک‌گذاری دارد"
+    ],
+    "aggregation": "ratio"
+  },
+  {
+    "name": "premium_unlock_rate",
+    "owner": "SMRx",
+    "purpose": "نسبت کاربرانی که نسخه ویژه را با سکه فعال می‌کنند",
+    "formula": "RATIO(COUNT(users WHERE premium = true), COUNT(DISTINCT users))",
+    "data_source": "falgir_store.premium",
+    "granularity": "monthly",
+    "unit": "percent",
+    "target": 12,
+    "warning_threshold": 8,
+    "critical_threshold": 4,
+    "dimensions": [
+      "days_to_unlock"
+    ],
+    "caveats": [
+      "فعال‌سازی با سکه است، نه پرداخت واقعی"
+    ],
+    "aggregation": "ratio"
+  }
+]

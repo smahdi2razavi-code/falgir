@@ -27,6 +27,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import java.io.File
+import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
 
@@ -213,9 +214,21 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /**
+     * لینک‌های بیرونی فقط با طرح‌های امن باز می‌شوند.
+     * این کار جلوی سوءاستفاده از طرح‌هایی مثل intent:// یا javascript: را می‌گیرد
+     * که می‌توانند اپ‌های دیگر را با پارامتر دلخواه اجرا کنند.
+     */
     private fun openExternally(uri: Uri): Boolean {
+        val scheme = uri.scheme?.lowercase(Locale.US)
+        if (scheme == null || scheme !in ALLOWED_SCHEMES) {
+            // طرح ناشناخته: نه در WebView باز می‌شود نه به بیرون فرستاده می‌شود
+            return true
+        }
         return try {
-            startActivity(Intent(Intent.ACTION_VIEW, uri))
+            val intent = Intent(Intent.ACTION_VIEW, uri)
+            intent.addCategory(Intent.CATEGORY_BROWSABLE)
+            startActivity(intent)
             true
         } catch (e: Exception) {
             true
@@ -260,5 +273,10 @@ class MainActivity : AppCompatActivity() {
         } catch (ignored: Exception) {
         }
         super.onDestroy()
+    }
+
+    companion object {
+        /** تنها طرح‌هایی که اجازه دارند به برنامه‌های بیرونی فرستاده شوند */
+        private val ALLOWED_SCHEMES = setOf("http", "https", "mailto", "tel")
     }
 }

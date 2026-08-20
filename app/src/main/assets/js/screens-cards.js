@@ -239,10 +239,7 @@
     actions: UI.with({
       tspread: function (el, v) {
         var sp = tarotSpread(v);
-        if (sp.cost && !S.premium) {
-          if (!F.spendCoins(sp.cost)) return;
-          F.toast('فال ویژه باز شد ✨');
-        }
+        if (!F.unlock('tarot_' + sp.k, sp.cost)) return;
         tarot.spread = v;
         tarot.cards = []; tarot.flipped = []; tarot.done = false;
         App.render();
@@ -376,7 +373,7 @@
     actions: UI.with({
       cspread: function (el, v) {
         var sp = cardSpread(v);
-        if (sp.cost && !S.premium && !F.spendCoins(sp.cost)) return;
+        if (!F.unlock('cards_' + sp.k, sp.cost)) return;
         cards.spread = v; cards.fan = []; cards.picked = []; cards.done = false;
         App.render();
       },
